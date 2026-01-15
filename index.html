@@ -273,7 +273,7 @@
   <div class="content" id="content">
     <!-- First visit / Intention prompt -->
     <div id="intention-section" class="hidden">
-      <p class="text-quiet" id="intention-message">Today is still yours.</p>
+      <p class="text-quiet" id="intention-message">Each dot is a day.</p>
       <label for="intention-input" class="text-whisper" style="display:block;">How will you live intentionally today?</label>
       <textarea 
         class="intention-input" 
@@ -490,9 +490,11 @@
         }, 100);
       }
 
-      function showPresent() {
+      function showPresent(msg) {
         if (isLastDay) {
           presentMessage.textContent = 'You were here for all of these.';
+        } else if(msg) {
+          presentMessage.textContent = msg;
         } else {
           presentMessage.textContent = 'This moment is enough to begin.';
         }
@@ -554,6 +556,8 @@
         // Fade in dots
         setTimeout(() => {
           constellation.classList.add('visible');
+          //content.classList.add('visible');
+          showPresent("Each dot is a day.");
         }, 2000);
 
         const lastVisit = getLastVisit();
@@ -578,7 +582,7 @@
           const yesterdayKey = getDateKey(yesterday);
           const yesterdayData = data[yesterdayKey];
 
-          if (yesterdayData && yesterdayData.intention && !yesterdayData.reflection) {
+          if (yesterdayData && yesterdayData.intention && !yesterdayData.reflection && yesterday.getHours() >= 8) {
             yesterdayIntention = yesterdayData.intention;
             setTimeout(() => {
               transitionTodayDot();
@@ -587,6 +591,7 @@
           } else {
             setTimeout(() => {
               transitionTodayDot();
+              setTimeout (() => content.classList.remove('visible'), 2000);
               setTimeout(() => showIntention(getNewDayPhrase()), 4000);
             }, 4000);
           }
